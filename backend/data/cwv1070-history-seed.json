@@ -1,0 +1,135 @@
+{
+  "_note": "Ledger rows transcribed from the CWV1070 spreadsheet; add more rows here if you have the full Excel.",
+  "createVehicleIfMissing": true,
+  "licensePlate": "CWV1070",
+  "vehicleHeader": {
+    "make": "HYUNDAI",
+    "model": "PALISADE",
+    "wiperBladeSize": "DR: 26 in, PS: 20 in, RR: 12 in",
+    "purchaseMileage": "",
+    "purchaseDate": "",
+    "tireSize": ""
+  },
+  "entries": [
+    {
+      "repairDate": "2024-01-24",
+      "repairDetails": "OIL CHANGE",
+      "repairShop": "WALMART COMMERCE",
+      "amount": "$82.06",
+      "currentMileage": "16075",
+      "remarks": "Oil filter: no stock on hand; purchase from O'Reilly's if needed.",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2024-04-16",
+      "repairDetails": "FRONT GLASS COMPLETE REPLACE",
+      "repairShop": "Safelite Autoglass",
+      "amount": "$174.18",
+      "currentMileage": "20683",
+      "insuranceCompany": "STATEFARM",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2024-04-16",
+      "repairDetails": "WIPERS REPLACE",
+      "repairShop": "Safelite Autoglass",
+      "amount": "$0.00",
+      "currentMileage": "20683",
+      "insuranceCompany": "STATEFARM",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2024-05-09",
+      "repairDetails": "TIRE CHANGE",
+      "repairShop": "Mavis Tires @ Duluth",
+      "amount": "$399.18",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2024-05-21",
+      "repairDetails": "PS-FR STRUT REPLACE",
+      "repairShop": "Hyundai @ Athens",
+      "amount": "$561.85",
+      "currentMileage": "23002",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2024-09-25",
+      "repairDetails": "REAR SHOCK CHANGE",
+      "repairShop": "Hyundai @ Athens",
+      "amount": "$0.00",
+      "currentMileage": "30960",
+      "pic": "ALEX"
+    },
+    {
+      "repairDate": "2025-01-17",
+      "repairDetails": "IN HOUSE INSPECTION",
+      "repairShop": "Doohyuk Kim",
+      "amount": "$0.00",
+      "currentMileage": "37041",
+      "pic": "DOO",
+      "remarks": "Side noise? Spare tire loose fixed. Need air filter, cabin air filter; brake pads OK."
+    },
+    {
+      "repairDate": "2025-02-21",
+      "repairDetails": "WIPER BLADE NEEDED",
+      "repairShop": "Requested by Mr. James Yoo",
+      "remarks": "Ordered via Amazon",
+      "rowHighlight": "yellow",
+      "pic": "James"
+    },
+    {
+      "repairDate": "2025-02-21",
+      "repairDetails": "LOW TIRE PRESSURE",
+      "repairShop": "Requested by Mr. James Yoo",
+      "amount": "$0.00",
+      "pic": "DOO",
+      "remarks": "Given to Mr. Doohyuk Kim for inspection; completed — filled to max 35–38 PSI."
+    },
+    {
+      "repairDate": "2025-02-21",
+      "repairDetails": "TIRE PRESSURE ADDED",
+      "repairShop": "Doohyuk Kim",
+      "amount": "$0.00",
+      "currentMileage": "37827",
+      "pic": "DOO"
+    },
+    {
+      "repairDate": "2025-02-28",
+      "repairDetails": "CHANGED NEW WIPER BLADE",
+      "repairShop": "Doohyuk Kim",
+      "amount": "$0.00",
+      "currentMileage": "37827",
+      "pic": "DOO"
+    },
+    {
+      "repairDate": "2025-03-28",
+      "repairDetails": "TIRE CHECK",
+      "repairShop": "Doohyuk Kim",
+      "amount": "$0.00",
+      "pic": "DOO",
+      "remarks": "FL tire needs to be changed soon (~70% wear)."
+    },
+    {
+      "repairDate": "2025-04-11",
+      "repairDetails": "IN HOUSE INSPECTION",
+      "repairShop": "Doohyuk Kim",
+      "pic": "JON",
+      "remarks": "No big issues."
+    },
+    {
+      "repairDate": "2025-04-11",
+      "repairDetails": "AIR FILTER CHANGED",
+      "repairShop": "Doohyuk Kim",
+      "pic": "JON"
+    },
+    {
+      "repairDate": "2025-07-21",
+      "repairDetails": "Total Check up",
+      "repairShop": "HYUNDAI @ ATHENS",
+      "amount": "$0.00",
+      "pic": "JUN",
+      "remarks": "No big issues."
+    }
+  ]
+}

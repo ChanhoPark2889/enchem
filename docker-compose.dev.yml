@@ -1,0 +1,42 @@
+# =============================================================================
+# 개발용 (backend/frontend 볼륨 마운트) — 코드 저장 시 컨테이너가 같은 파일 사용
+# Synology 경로 예: cd /volume1/docker/enchem
+# Synology는 docker compose 대신 docker-compose(하이픈)일 수 있음. 필요 시 sudo.
+# =============================================================================
+#
+# PC에서 네트워크 드라이브로 같은 폴더를 열어 수정하면 NAS의 파일이 그대로 반영됨.
+#
+# 사전 1회 (NAS SSH): backend 의존성 (로컬 개발용으로만 필요할 수 있음)
+#   cd /volume1/docker/enchem/backend && npm install
+#
+# 실행 (저장소 루트):
+#   docker-compose -f docker-compose.dev.yml up -d --build
+#   (또는 docker compose ... — 환경에 맞게)
+#
+# SMB만 쓰면 --watch 가 파일 변경을 못 잡을 수 있음 → 저장 후:
+#   docker-compose -f docker-compose.dev.yml restart itams-dev
+#
+# 프로덕션 배포 절차는 docker-compose.yml 상단 주석 참고.
+# =============================================================================
+services:
+  itams:
+    build: .
+    image: itams:latest
+    container_name: itams-dev
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      # HTTP로 접속할 때 로그인 쿠키가 동작하도록 (리버스 프록시 HTTPS면 production으로 바꿔도 됨)
+      NODE_ENV: development
+      SESSION_SECRET: ${SESSION_SECRET:-dev-only-change-me}
+      DB_PATH: /data/assets.db
+    working_dir: /app/backend
+    command: ["node", "--watch", "--no-deprecation", "server.js"]
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+      - itams-data:/data
+
+volumes:
+  itams-data:

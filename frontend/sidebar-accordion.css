@@ -1,0 +1,18 @@
+/* Smooth expand/collapse for sidebar accordions (CSS grid 0fr → 1fr) */
+.sidebar-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar-accordion-body.is-open {
+  grid-template-rows: 1fr;
+}
+.sidebar-accordion-body > .sidebar-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-accordion-body {
+    transition-duration: 0.01ms;
+  }
+}

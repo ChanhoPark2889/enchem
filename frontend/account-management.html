@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Account Management - Asset Inventory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./sidebar-accordion.css" />
+  </head>
+  <body class="min-h-screen bg-gray-100 text-slate-800 antialiased">
+    <aside
+      class="fixed inset-y-0 left-0 z-30 flex h-screen min-h-0 w-52 flex-col bg-en-red text-white shadow-[4px_0_24px_rgba(0,0,0,0.12)] sm:w-56 lg:w-60"
+      aria-label="Main navigation"
+    >
+      <div class="shrink-0 border-b border-white/15 px-4 py-3">
+        <p id="acct-sidebar-brand" class="text-[11px] font-semibold uppercase tracking-widest text-white/70">ITAMS</p>
+      </div>
+      <nav class="flex min-h-0 flex-1 flex-col px-2 py-3" id="acct-sidebar-nav">
+        <div class="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+          <div id="acct-itams-menu-flat" class="space-y-0.5">
+          <a
+            href="/#overview"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Overview</span></a>
+          <a
+            href="/#assets"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/asset.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Asset Management</span></a>
+          <a
+            href="/#employees"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/employee.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Employee Management</span></a>
+          <a
+            href="/#loaners"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/loaner.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Loaner Management</span></a>
+          <a
+            href="/#locations"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/location.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Location</span></a>
+          <a
+            href="/#network"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/network.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Network asset</span></a>
+          </div>
+          <div id="acct-itams-menu-accordion" class="hidden">
+          <button
+            type="button"
+            id="acct-toggle-itams"
+            class="mb-1 flex w-full items-center justify-between gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-widest text-white/90 transition hover:bg-white/15"
+          >
+            <span>ITAMS</span>
+            <span id="acct-toggle-itams-chevron" class="text-xs opacity-80" aria-hidden="true">▶</span>
+          </button>
+          <div id="acct-itams-menu-inner" class="sidebar-accordion-body pl-1">
+            <div class="sidebar-accordion-inner space-y-0.5">
+            <a href="/#overview" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Overview</span></a>
+            <a href="/#assets" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/asset.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Asset Management</span></a>
+            <a href="/#employees" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/employee.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Employee Management</span></a>
+            <a href="/#loaners" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/loaner.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Loaner Management</span></a>
+            <a href="/#locations" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/location.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Location</span></a>
+            <a href="/#network" class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"><img src="./menu-icons/network.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Network asset</span></a>
+            </div>
+          </div>
+          </div>
+          <div id="acct-admin-gaams-wrap" class="hidden">
+          <button
+            type="button"
+            id="acct-admin-toggle-gaams"
+            class="mt-2 mb-1 flex w-full items-center justify-between gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-widest text-white/90 transition hover:bg-white/15"
+          >
+            <span>GAAMS</span>
+            <span id="acct-admin-toggle-gaams-chevron" class="text-xs opacity-80" aria-hidden="true">▶</span>
+          </button>
+          <div id="acct-gaams-menu-inner" class="sidebar-accordion-body pl-1">
+            <div class="sidebar-accordion-inner space-y-0.5">
+            <a
+              href="/gaams#overview"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">GA Overview</span></a
+            >
+            <a
+              href="/gaams#dorms"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/location.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Dorm Management</span></a
+            >
+            <a
+              href="/gaams#employees"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/employee.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Employee Management</span></a
+            >
+            <a
+              href="/gaams#vehicles"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/asset.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Vehicle Management</span></a
+            >
+            <a
+              href="/gaams#hoa-fee"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0 leading-snug">Annual HOA Fee (Owned Property)</span></a
+            >
+            <a
+              href="/gaams#termite-inspection"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/location.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0 leading-snug">Annual Termite Inspection (Owned Property)</span></a
+            >
+            <a
+              href="/gaams#receipts"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Receipts</span></a
+            >
+            <a
+              href="/gaams#contracts"
+              class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+              ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Contracts</span></a
+            >
+            </div>
+          </div>
+          </div>
+        </div>
+        <!-- Same as dashboard: bottom of sidebar (Audit log → … → Log out) -->
+        <div class="mt-3 shrink-0 space-y-0.5 border-t border-white/15 pt-3">
+          <div id="acct-sidebar-audit-wrap" class="hidden">
+          <a
+            href="/audit-log"
+            id="acct-sidebar-audit-log"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 no-underline transition hover:bg-white/10 hover:text-white"
+            ><img src="./menu-icons/overview.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90" aria-hidden="true" /><span class="min-w-0">Audit log</span></a>
+          </div>
+          <a
+            href="/account-management"
+            aria-current="page"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent bg-white/20 px-3 py-2.5 text-left text-sm font-semibold text-white no-underline ring-1 ring-inset ring-white/35"
+            ><img src="./menu-icons/account-management.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-95" aria-hidden="true" /><span class="min-w-0">Account management</span></a>
+          <button
+            type="button"
+            id="acct-page-open-account-setting"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+          >
+            <img src="./menu-icons/account-setting.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90 hover:opacity-100" aria-hidden="true" />
+            <span class="min-w-0">Account setting</span>
+          </button>
+          <button
+            type="button"
+            id="acct-page-logout-btn"
+            class="flex w-full items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+          >
+            <img src="./menu-icons/logout.png" alt="" width="20" height="20" class="h-5 w-5 shrink-0 object-contain opacity-90 hover:opacity-100" aria-hidden="true" />
+            <span class="min-w-0">Log out</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <span
+      class="pointer-events-none select-none"
+      style="position:fixed;top:8px;right:10px;left:auto;bottom:auto;z-index:40;display:inline-block;font-size:8px;line-height:1;font-weight:600;color:#000;white-space:nowrap"
+      aria-hidden="true"
+    >
+      Developed by Chanho Park
+    </span>
+
+    <!-- pl-* only on this wrapper (avoid mixing with px-* on the same element) -->
+    <div class="min-h-screen pl-52 sm:pl-56 lg:pl-60">
+    <div class="mx-auto w-full max-w-none px-4 pb-8 pt-8 sm:px-5 sm:pt-10 md:px-6 md:pt-10 lg:px-8 lg:pt-10 xl:px-10 2xl:px-12">
+      <header class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b-2 border-black pb-4">
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+          <a
+            href="/"
+            class="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100"
+          >
+            ← Dashboard
+          </a>
+          <h1 class="min-w-0 text-xl font-semibold leading-tight text-gray-900 sm:text-2xl">Account Management</h1>
+        </div>
+        <button
+          type="button"
+          id="acct-page-how-to-use"
+          class="shrink-0 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600 sm:px-4 sm:text-sm"
+        >
+          How to use
+        </button>
+      </header>
+
+      <div id="admin-only-message" class="hidden rounded-xl border-2 border-black bg-white p-6 text-center text-gray-700">
+        <p class="font-medium">Admin only.</p>
+        <p class="mt-2 text-sm text-gray-600">Only administrators can manage accounts.</p>
+      </div>
+
+      <div id="management-content" class="hidden space-y-6">
+        <!-- Create account -->
+        <section class="rounded-xl border-2 border-black bg-white p-4 shadow-sm">
+          <h2 class="mb-4 text-lg font-semibold text-gray-900">Create account</h2>
+          <form id="create-account-form" class="flex flex-wrap items-end gap-4">
+            <div class="min-w-0 flex-1 sm:max-w-xs">
+              <label for="create-id" class="block mb-1 text-sm font-medium text-gray-900">ID</label>
+              <input
+                type="text"
+                id="create-id"
+                placeholder="e.g. firstname.lastname"
+                class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm"
+                autocomplete="off"
+              />
+            </div>
+            <div class="min-w-0 flex-1 sm:max-w-xs">
+              <label for="create-password" class="block mb-1 text-sm font-medium text-gray-900">Password</label>
+              <input
+                type="password"
+                id="create-password"
+                class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm"
+                autocomplete="new-password"
+              />
+            </div>
+            <div class="min-w-0 flex-1 sm:max-w-xs">
+              <label for="create-role" class="block mb-1 text-sm font-medium text-gray-900">Role</label>
+              <select id="create-role" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm">
+                <option value="IT" selected>IT</option>
+                <option value="GA">GA</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="rounded-lg bg-en-red px-4 py-2 text-sm font-medium text-white hover:bg-en-red/90"
+              >
+                Create
+              </button>
+            </div>
+          </form>
+          <div class="mt-1">
+            <p class="text-xs text-gray-500">10+ chars, number + special character</p>
+          </div>
+          <p id="create-error" class="mt-2 text-sm text-red-600 hidden"></p>
+        </section>
+
+        <!-- User list -->
+        <section class="rounded-xl border-2 border-black bg-white shadow-sm overflow-hidden">
+          <h2 class="border-b-2 border-black bg-gray-50 px-4 py-3 text-lg font-semibold text-gray-900">Users</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 bg-gray-50">
+                  <th class="px-4 py-2 text-left font-medium text-gray-900">ID</th>
+                  <th class="px-4 py-2 text-left font-medium text-gray-900">Role</th>
+                  <th class="px-4 py-2 text-left font-medium text-gray-900">Created</th>
+                  <th class="px-4 py-2 text-right font-medium text-gray-900">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    </div>
+
+    <!-- Change password modal -->
+    <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4 py-6 backdrop-blur">
+      <div class="relative w-full max-w-sm rounded-xl border-2 border-black bg-white p-4 shadow-xl">
+        <h3 class="text-lg font-semibold text-gray-900">Change password</h3>
+        <p id="password-modal-user" class="mt-1 text-sm text-gray-600"></p>
+        <div class="mt-4 space-y-2">
+          <label for="modal-new-password" class="block text-sm font-medium text-gray-900">New password</label>
+          <input
+            type="password"
+            id="modal-new-password"
+            class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm"
+            placeholder="Min 10 chars, number + special"
+          />
+        </div>
+        <p id="password-modal-error" class="mt-2 text-sm text-red-600 hidden"></p>
+        <div class="mt-4 flex gap-2">
+          <button type="button" id="password-modal-save" class="rounded-lg bg-en-red px-4 py-2 text-sm font-medium text-white hover:bg-en-red/90">Save</button>
+          <button type="button" id="password-modal-cancel" class="rounded-lg border-2 border-black bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account setting (same as dashboard; opens on this page without redirect) -->
+    <div id="account-setting-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 px-4 py-6 backdrop-blur">
+      <div class="account-setting-modal-panel relative flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-300/20">
+        <div class="flex shrink-0 items-center justify-between border-b border-slate-100 bg-slate-50/90 px-5 py-4">
+          <h2 class="text-lg font-semibold text-slate-900">Account setting</h2>
+          <button type="button" id="close-account-setting-modal" class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-white text-gray-700 hover:bg-gray-100">×</button>
+        </div>
+        <div class="min-h-0 overflow-y-auto px-5 py-5 text-sm text-slate-700">
+          <p id="account-setting-email" class="mb-4 font-medium text-gray-900"></p>
+          <section class="mb-5">
+            <h3 class="mb-2 font-semibold text-gray-900">Change password</h3>
+            <div id="account-setting-self-password" class="space-y-2">
+              <input type="password" id="account-current-password" placeholder="Current password" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm" />
+              <input type="password" id="account-new-password" placeholder="New password (min 10, number + special)" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm" />
+              <button type="button" id="account-setting-save-password" class="rounded-lg bg-en-red px-3 py-2 text-sm font-medium text-white hover:bg-en-red/90">Save password</button>
+            </div>
+            <div id="account-setting-admin-password" class="hidden space-y-2">
+              <label class="block text-xs text-gray-600">Change password for user</label>
+              <select id="account-setting-user-select" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm"></select>
+              <input type="password" id="account-admin-new-password" placeholder="New password (min 10, number + special)" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm" />
+              <button type="button" id="account-setting-admin-save-password" class="rounded-lg bg-en-red px-3 py-2 text-sm font-medium text-white hover:bg-en-red/90">Save password</button>
+            </div>
+          </section>
+          <section id="account-setting-admin-section" class="hidden">
+            <h3 class="mb-2 font-semibold text-gray-900">Users &amp; roles (admin only)</h3>
+            <div class="space-y-2 rounded-lg border-2 border-black bg-gray-50 p-3">
+              <div id="account-setting-user-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notice (for account setting validation messages) -->
+    <div id="notice-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 px-4 backdrop-blur">
+      <div class="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-300/20">
+        <h2 class="mb-3 text-sm font-semibold text-gray-900">Notice</h2>
+        <p id="notice-message" class="mb-4 whitespace-pre-wrap text-sm text-gray-700"></p>
+        <div class="flex justify-end">
+          <button id="notice-ok" type="button" class="rounded-lg bg-en-red px-4 py-2 text-sm font-medium text-white hover:bg-en-red/90">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const API_BASE = "";
+        let csrfToken = "";
+
+        function apiFetch(url, opts = {}) {
+          const u = (url.startsWith("http") ? url : API_BASE + url);
+          const method = String(opts.method || "GET").toUpperCase();
+          const headers = new Headers(opts.headers || {});
+          if (csrfToken && ["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+            headers.set("X-CSRF-Token", csrfToken);
+          }
+          return fetch(u, { credentials: "include", ...opts, headers });
+        }
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function openModal(el) {
+          if (!el) return;
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        }
+        function closeModal(el) {
+          if (!el) return;
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+        function showNotice(msg) {
+          const el = $("notice-message");
+          if (el) el.textContent = msg || "";
+          openModal($("notice-modal"));
+        }
+
+        let currentUser = null;
+        let usersList = [];
+
+        const adminOnlyEl = document.getElementById("admin-only-message");
+        const managementContent = document.getElementById("management-content");
+        const userListTbody = document.getElementById("user-list");
+        const createForm = document.getElementById("create-account-form");
+        const createId = document.getElementById("create-id");
+        const createPassword = document.getElementById("create-password");
+        const createError = document.getElementById("create-error");
+        const passwordModal = document.getElementById("password-modal");
+        const passwordModalUser = document.getElementById("password-modal-user");
+        const modalNewPassword = document.getElementById("modal-new-password");
+        const passwordModalError = document.getElementById("password-modal-error");
+        const passwordModalSave = document.getElementById("password-modal-save");
+        const passwordModalCancel = document.getElementById("password-modal-cancel");
+
+        let users = [];
+        let passwordTargetId = null;
+
+        function showCreateError(msg) {
+          createError.textContent = msg || "";
+          createError.classList.toggle("hidden", !msg);
+        }
+
+        function validatePassword(pw) {
+          if (!pw || pw.length < 10) return "Password must be at least 10 characters.";
+          if (pw.length > 128) return "Password must be 128 characters or less.";
+          if (!/[0-9]/.test(pw)) return "Password must contain at least one number.";
+          if (!/[^A-Za-z0-9]/.test(pw)) return "Password must contain at least one special character.";
+          return null;
+        }
+
+        async function applyUsersResponse(res) {
+          if (res.status === 403) {
+            adminOnlyEl.classList.remove("hidden");
+            managementContent.classList.add("hidden");
+            return;
+          }
+          if (!res.ok) {
+            adminOnlyEl.classList.remove("hidden");
+            managementContent.classList.add("hidden");
+            adminOnlyEl.querySelector("p").textContent = "Failed to load users.";
+            return;
+          }
+          users = await res.json();
+          adminOnlyEl.classList.add("hidden");
+          managementContent.classList.remove("hidden");
+          renderUsers();
+        }
+
+        async function loadUsers() {
+          const res = await apiFetch("/api/users");
+          await applyUsersResponse(res);
+        }
+
+        function renderUsers() {
+          userListTbody.innerHTML = users
+            .map(
+              (u) => `
+            <tr class="border-b border-gray-100 hover:bg-gray-50/80" data-id="${u.id}">
+              <td class="px-4 py-2 font-medium text-gray-900">${escapeHtml(u.email)}</td>
+              <td class="px-4 py-2">
+                <select class="user-role-select rounded border border-gray-300 bg-white px-2 py-1 text-sm" data-id="${u.id}" data-role="${escapeHtml(u.role || "IT")}">
+                  <option value="IT" ${roleIsIt(u.role) ? "selected" : ""}>IT</option>
+                  <option value="admin" ${(u.role || "") === "admin" ? "selected" : ""}>admin</option>
+                  <option value="GA" ${(u.role || "") === "GA" ? "selected" : ""}>GA</option>
+                </select>
+              </td>
+              <td class="px-4 py-2 text-gray-600">${escapeHtml((u.created_at || "").slice(0, 10))}</td>
+              <td class="px-4 py-2 text-right">
+                <button type="button" class="password-btn rounded border border-gray-300 bg-white px-2 py-1 text-xs hover:bg-gray-100" data-id="${u.id}" data-email="${escapeHtml(u.email)}">Change password</button>
+                <button type="button" class="delete-btn rounded border border-red-200 bg-white px-2 py-1 text-xs text-red-700 hover:bg-red-50" data-id="${u.id}" data-email="${escapeHtml(u.email)}">Delete</button>
+              </td>
+            </tr>
+          `
+            )
+            .join("");
+
+          userListTbody.querySelectorAll(".user-role-select").forEach((sel) => {
+            sel.addEventListener("change", async function () {
+              const id = Number(this.dataset.id);
+              const role = this.value;
+              try {
+                const res = await apiFetch(`/api/users/${id}/role`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ role }),
+                });
+                if (res.ok) {
+                  const u = users.find((x) => x.id === id);
+                  if (u) u.role = role;
+                } else {
+                  const data = await res.json().catch(() => ({}));
+                  alert(data.message || "Failed to update role");
+                }
+              } catch (_) {
+                alert("Network error");
+              }
+            });
+          });
+
+          userListTbody.querySelectorAll(".password-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              passwordTargetId = Number(this.dataset.id);
+              passwordModalUser.textContent = "User: " + (this.dataset.email || "");
+              modalNewPassword.value = "";
+              passwordModalError.classList.add("hidden");
+              passwordModal.classList.remove("hidden");
+              passwordModal.classList.add("flex");
+              modalNewPassword.focus();
+            });
+          });
+
+          userListTbody.querySelectorAll(".delete-btn").forEach((btn) => {
+            btn.addEventListener("click", async function () {
+              const id = Number(this.dataset.id);
+              const email = this.dataset.email || "";
+              if (!confirm(`Delete user "${email}"? This cannot be undone.`)) return;
+              try {
+                const res = await apiFetch(`/api/users/${id}`, { method: "DELETE" });
+                if (res.ok) {
+                  users = users.filter((x) => x.id !== id);
+                  renderUsers();
+                } else {
+                  const data = await res.json().catch(() => ({}));
+                  alert(data.message || "Failed to delete user");
+                }
+              } catch (_) {
+                alert("Network error");
+              }
+            });
+          });
+        }
+
+        function escapeHtml(s) {
+          const div = document.createElement("div");
+          div.textContent = s == null ? "" : String(s);
+          return div.innerHTML;
+        }
+
+        function roleIsIt(role) {
+          return role !== "admin" && role !== "GA";
+        }
+
+        function displayRoleLabel(role) {
+          if (role === "admin") return "admin";
+          if (role === "GA") return "GA";
+          if (role === "IT" || role === "user") return "IT";
+          return role || "IT";
+        }
+
+        function fillAccountSettingAdminFromUserList(list) {
+          usersList = list;
+          const sel = $("account-setting-user-select");
+          if (sel) {
+            sel.innerHTML =
+              '<option value="">Select user...</option>' +
+              list
+                .map(
+                  (u) =>
+                    '<option value="' +
+                    u.id +
+                    '">' +
+                    escapeHtml(u.email) +
+                    " (" +
+                    displayRoleLabel(u.role) +
+                    ")</option>"
+                )
+                .join("");
+          }
+          const listEl = $("account-setting-user-list");
+          if (listEl) {
+            listEl.innerHTML = list
+              .map(
+                (u) => `
+                <div class="flex items-center justify-between gap-2 py-1">
+                  <span>${escapeHtml(u.email)}</span>
+                  <select class="account-role-select rounded border border-black bg-white px-2 py-1 text-xs" data-id="${u.id}">
+                    <option value="IT" ${roleIsIt(u.role) ? "selected" : ""}>IT</option>
+                    <option value="admin" ${(u.role || "") === "admin" ? "selected" : ""}>admin</option>
+                    <option value="GA" ${(u.role || "") === "GA" ? "selected" : ""}>GA</option>
+                  </select>
+                </div>
+              `
+              )
+              .join("");
+            listEl.querySelectorAll(".account-role-select").forEach((roleSel) => {
+              roleSel.addEventListener("change", async () => {
+                const id = Number(roleSel.dataset.id);
+                const role = roleSel.value;
+                try {
+                  const r = await apiFetch("/api/users/" + id + "/role", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role }),
+                  });
+                  if (r.ok) showNotice("Role updated.");
+                  else {
+                    const d = await r.json().catch(() => ({}));
+                    showNotice(d.message || "Failed");
+                  }
+                } catch (e) {
+                  showNotice("Failed to update role");
+                }
+              });
+            });
+          }
+        }
+
+        async function openAccountSettingModal() {
+          if (!currentUser) return;
+          const emailEl = $("account-setting-email");
+          if (emailEl) emailEl.textContent = "Logged in as: " + (currentUser.email || "");
+          const selfSection = $("account-setting-self-password");
+          const adminSection = $("account-setting-admin-password");
+          const adminRoleSection = $("account-setting-admin-section");
+          if (currentUser.role === "admin") {
+            if (selfSection) selfSection.classList.remove("hidden");
+            if (adminSection) adminSection.classList.remove("hidden");
+            if (adminRoleSection) adminRoleSection.classList.remove("hidden");
+            if (users.length > 0) {
+              fillAccountSettingAdminFromUserList(users.slice());
+            } else {
+              const sel = $("account-setting-user-select");
+              const listEl = $("account-setting-user-list");
+              if (sel) sel.innerHTML = '<option value="">Loading…</option>';
+              if (listEl) listEl.innerHTML = '<p class="px-1 py-2 text-xs text-gray-500">Loading users…</p>';
+            }
+          } else {
+            if (selfSection) selfSection.classList.remove("hidden");
+            if (adminSection) adminSection.classList.add("hidden");
+            if (adminRoleSection) adminRoleSection.classList.add("hidden");
+          }
+          if ($("account-current-password")) $("account-current-password").value = "";
+          if ($("account-new-password")) $("account-new-password").value = "";
+          if ($("account-admin-new-password")) $("account-admin-new-password").value = "";
+          openModal($("account-setting-modal"));
+
+          if (currentUser.role !== "admin" || users.length > 0) return;
+          try {
+            const res = await apiFetch("/api/users");
+            if (!res.ok) throw new Error("bad");
+            fillAccountSettingAdminFromUserList(await res.json());
+          } catch (e) {
+            showNotice("Failed to load users");
+          }
+        }
+
+        async function saveOwnPassword() {
+          const current = ($("account-current-password") && $("account-current-password").value) || "";
+          const newP = ($("account-new-password") && $("account-new-password").value) || "";
+          if (!current || !newP) {
+            showNotice("Current password and new password are required.");
+            return;
+          }
+          if (newP.length < 10) {
+            showNotice("New password must be at least 10 characters.");
+            return;
+          }
+          if (newP.length > 128) {
+            showNotice("New password must be 128 characters or less.");
+            return;
+          }
+          if (!/[0-9]/.test(newP)) {
+            showNotice("New password must contain at least one number.");
+            return;
+          }
+          if (!/[^A-Za-z0-9]/.test(newP)) {
+            showNotice("New password must contain at least one special character.");
+            return;
+          }
+          try {
+            const res = await apiFetch("/api/auth/password", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ currentPassword: current, newPassword: newP }),
+            });
+            if (!res.ok) {
+              const data = await res.json().catch(() => ({}));
+              showNotice(data.message || "Failed to update password");
+              return;
+            }
+            showNotice("Password updated.");
+            if ($("account-current-password")) $("account-current-password").value = "";
+            if ($("account-new-password")) $("account-new-password").value = "";
+          } catch (e) {
+            showNotice("Failed to update password");
+          }
+        }
+
+        async function saveOtherUserPassword() {
+          if (currentUser && currentUser.role !== "admin") return;
+          const userId = $("account-setting-user-select") && $("account-setting-user-select").value;
+          const newP = ($("account-admin-new-password") && $("account-admin-new-password").value) || "";
+          if (!userId || !newP) {
+            showNotice("Select a user and enter new password.");
+            return;
+          }
+          if (newP.length < 10) {
+            showNotice("New password must be at least 10 characters.");
+            return;
+          }
+          if (newP.length > 128) {
+            showNotice("New password must be 128 characters or less.");
+            return;
+          }
+          if (!/[0-9]/.test(newP)) {
+            showNotice("New password must contain at least one number.");
+            return;
+          }
+          if (!/[^A-Za-z0-9]/.test(newP)) {
+            showNotice("New password must contain at least one special character.");
+            return;
+          }
+          try {
+            const res = await apiFetch("/api/auth/password", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ userId: Number(userId), newPassword: newP }),
+            });
+            if (!res.ok) {
+              const data = await res.json().catch(() => ({}));
+              showNotice(data.message || "Failed to update password");
+              return;
+            }
+            showNotice("Password updated.");
+            if ($("account-admin-new-password")) $("account-admin-new-password").value = "";
+          } catch (e) {
+            showNotice("Failed to update password");
+          }
+        }
+
+        createForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          showCreateError("");
+          const id = (createId.value || "").trim();
+          const password = createPassword.value || "";
+          if (!id) {
+            showCreateError("ID is required.");
+            return;
+          }
+          const err = validatePassword(password);
+          if (err) {
+            showCreateError(err);
+            return;
+          }
+          try {
+            const roleEl = document.getElementById("create-role");
+            const role = roleEl && roleEl.value ? roleEl.value : "IT";
+            const res = await apiFetch("/api/users", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email: id, password, role }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              showCreateError("");
+              createId.value = "";
+              createPassword.value = "";
+              await loadUsers();
+            } else {
+              showCreateError(data.message || "Failed to create account.");
+            }
+          } catch (_) {
+            showCreateError("Network error. Please try again.");
+          }
+        });
+
+        function closePasswordModal() {
+          passwordModal.classList.add("hidden");
+          passwordModal.classList.remove("flex");
+          passwordTargetId = null;
+        }
+
+        passwordModalSave.addEventListener("click", async () => {
+          const pw = modalNewPassword.value || "";
+          const err = validatePassword(pw);
+          passwordModalError.classList.add("hidden");
+          if (err) {
+            passwordModalError.textContent = err;
+            passwordModalError.classList.remove("hidden");
+            return;
+          }
+          try {
+            const res = await apiFetch("/api/auth/password", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ userId: passwordTargetId, newPassword: pw }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              closePasswordModal();
+            } else {
+              passwordModalError.textContent = data.message || "Failed to update password.";
+              passwordModalError.classList.remove("hidden");
+            }
+          } catch (_) {
+            passwordModalError.textContent = "Network error.";
+            passwordModalError.classList.remove("hidden");
+          }
+        });
+
+        passwordModalCancel.addEventListener("click", closePasswordModal);
+
+        const acctLogout = document.getElementById("acct-page-logout-btn");
+        if (acctLogout) {
+          acctLogout.addEventListener("click", async () => {
+            try {
+              await apiFetch("/api/auth/logout", { method: "POST" });
+            } catch (_) {}
+            window.location.href = "/login";
+          });
+        }
+        const acctOpenSettings = document.getElementById("acct-page-open-account-setting");
+        if (acctOpenSettings) {
+          acctOpenSettings.addEventListener("click", () => {
+            openAccountSettingModal();
+          });
+        }
+        const acctHowTo = document.getElementById("acct-page-how-to-use");
+        if (acctHowTo) {
+          acctHowTo.addEventListener("click", () => {
+            sessionStorage.setItem("itams-open-how-to-use", "1");
+            window.location.href = "/";
+          });
+        }
+
+        $("close-account-setting-modal")?.addEventListener("click", () => closeModal($("account-setting-modal")));
+        const accountSettingModalEl = $("account-setting-modal");
+        if (accountSettingModalEl) {
+          accountSettingModalEl.addEventListener("click", (e) => {
+            if (!e.target.closest(".account-setting-modal-panel")) {
+              closeModal(accountSettingModalEl);
+            }
+          });
+        }
+        $("account-setting-save-password")?.addEventListener("click", saveOwnPassword);
+        $("account-setting-admin-save-password")?.addEventListener("click", saveOtherUserPassword);
+        $("notice-ok")?.addEventListener("click", () => closeModal($("notice-modal")));
+
+        (async function bootstrap() {
+          let meRes;
+          let usersRes;
+          try {
+            [meRes, usersRes] = await Promise.all([apiFetch("/api/auth/me"), apiFetch("/api/users")]);
+          } catch (_) {
+            window.location.href = "/login";
+            return;
+          }
+          if (!meRes.ok) {
+            window.location.href = "/login";
+            return;
+          }
+          try {
+            currentUser = (await meRes.json()).user || null;
+            csrfToken = (currentUser && currentUser.csrfToken) || csrfToken;
+          } catch (_) {
+            window.location.href = "/login";
+            return;
+          }
+          const roleNorm = String((currentUser && currentUser.role) || "")
+            .trim()
+            .toLowerCase();
+          const auditWrap = document.getElementById("acct-sidebar-audit-wrap");
+          if (auditWrap && currentUser && roleNorm === "admin") {
+            auditWrap.classList.remove("hidden");
+          }
+          if (currentUser && roleNorm === "admin") {
+            const SK_ITAMS = "enchem-admin-itams-expanded";
+            const SK_GAAMS = "enchem-admin-gaams-expanded";
+            const brand = document.getElementById("acct-sidebar-brand");
+            if (brand) brand.textContent = "ITAMS · GAAMS";
+            const flatIt = document.getElementById("acct-itams-menu-flat");
+            const accIt = document.getElementById("acct-itams-menu-accordion");
+            if (flatIt) flatIt.classList.add("hidden");
+            if (accIt) accIt.classList.remove("hidden");
+            const gaamsWrap = document.getElementById("acct-admin-gaams-wrap");
+            if (gaamsWrap) gaamsWrap.classList.remove("hidden");
+            let acctItamsOpen = false;
+            let acctGaamsOpen = false;
+            try {
+              acctItamsOpen = sessionStorage.getItem(SK_ITAMS) === "true";
+              acctGaamsOpen = sessionStorage.getItem(SK_GAAMS) === "true";
+            } catch (_) {}
+            const iInner = document.getElementById("acct-itams-menu-inner");
+            const chIt = document.getElementById("acct-toggle-itams-chevron");
+            if (acctItamsOpen) {
+              iInner?.classList.add("is-open");
+              if (chIt) chIt.textContent = "▼";
+            }
+            const gInner = document.getElementById("acct-gaams-menu-inner");
+            const chGa = document.getElementById("acct-admin-toggle-gaams-chevron");
+            if (acctGaamsOpen) {
+              gInner?.classList.add("is-open");
+              if (chGa) chGa.textContent = "▼";
+            }
+            document.getElementById("acct-toggle-itams")?.addEventListener("click", () => {
+              acctItamsOpen = !acctItamsOpen;
+              iInner?.classList.toggle("is-open", acctItamsOpen);
+              if (chIt) chIt.textContent = acctItamsOpen ? "▼" : "▶";
+              try {
+                sessionStorage.setItem(SK_ITAMS, acctItamsOpen ? "true" : "false");
+              } catch (_) {}
+            });
+            iInner?.addEventListener("click", (e) => {
+              if (e.target.closest("a[href]")) {
+                try {
+                  sessionStorage.setItem(SK_ITAMS, "true");
+                } catch (_) {}
+              }
+            });
+            const tga = document.getElementById("acct-admin-toggle-gaams");
+            tga?.addEventListener("click", () => {
+              acctGaamsOpen = !acctGaamsOpen;
+              gInner?.classList.toggle("is-open", acctGaamsOpen);
+              if (chGa) chGa.textContent = acctGaamsOpen ? "▼" : "▶";
+              try {
+                sessionStorage.setItem(SK_GAAMS, acctGaamsOpen ? "true" : "false");
+              } catch (_) {}
+            });
+            gInner?.addEventListener("click", (e) => {
+              if (e.target.closest("a[href]")) {
+                try {
+                  sessionStorage.setItem(SK_GAAMS, "true");
+                } catch (_) {}
+              }
+            });
+          }
+          await applyUsersResponse(usersRes);
+        })();
+      })();
+    </script>
+  </body>
+</html>

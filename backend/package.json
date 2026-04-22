@@ -1,0 +1,25 @@
+{
+  "name": "asset-dashboard-backend",
+  "version": "1.0.0",
+  "description": "Simple asset inventory API server for the Tailwind dashboard",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-deprecation server.js",
+    "dev": "node --watch --no-deprecation server.js",
+    "migrate": "node scripts/migrate.mjs",
+    "seed:cwv1070": "node scripts/seed-cwv1070-history.mjs"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.6",
+    "connect-sqlite3": "^0.9.16",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.1.5",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.34.5",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,51 @@
+# =============================================================================
+# Synology NAS 배포 (프로덕션) — 이 저장소를 NAS에 둔 경로 예: /volume1/docker/enchem
+# =============================================================================
+#
+# [SSH 접속 후 이동]
+#   cd /volume1/docker/enchem
+#
+# [Docker 명령 — Synology는 보통 하이픈 형식]
+#   docker compose   → 없으면   docker-compose   를 사용 (Compose V2 플러그인 미설치)
+#
+# [권한] 일반 사용자로 docker.sock 접근이 거부되면 명령 앞에 sudo:
+#   sudo docker-compose build
+#   sudo docker-compose up -d
+#
+# [코드(server.js 등) 반영] 이미지 안에 COPY 되므로 “재시작만”으로는 코드가 안 바뀜.
+#   sudo docker-compose build
+#   sudo docker-compose up -d
+#   docker restart itams 만 하면 예전 이미지 그대로임.
+#
+# [컨테이너 이름] docker ps 에 보이는 이름은 itams (프로젝트 폴더 이름 enchem 과 다름)
+#   exec 예: sudo docker exec -it itams sh
+#   컨테이너 안에는 sudo·docker 없음. 빌드/재시작은 NAS 호스트에서 실행.
+#
+# [동작 확인] 로그에 DB 스키마와 서버 기동 메시지:
+#   sudo docker logs itams 2>&1 | tail -40
+#   기대: "[db] assets table columns: ... added_at ..." 및 "API server running at ..."
+#
+# [DB 파일] DB_PATH=/data/assets.db → 볼륨 itams-data (영구 저장)
+#
+# =============================================================================
+services:
+  itams:
+    build: .
+    image: itams:latest
+    container_name: itams
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      # Required: 24+ random chars (not a placeholder). Set in .env e.g. SESSION_SECRET=$(openssl rand -base64 32)
+      SESSION_SECRET: ${SESSION_SECRET}
+      DB_PATH: /data/assets.db
+      # Dorm facade/map images (same volume as DB)
+      UPLOAD_DIR: /data/uploads/dorms
+    volumes:
+      # Synology: map to e.g. /volume1/docker/itams-data
+      - itams-data:/data
+
+volumes:
+  itams-data:
